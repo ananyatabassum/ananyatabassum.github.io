@@ -1,0 +1,258 @@
+/* Ananya Tabassum — 3D Navy Blue CSE Student Portfolio */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --navy-950: #040a1a;
+  --navy-900: #07122b;
+  --navy-850: #0b1b3d;
+  --card-bg: rgba(10, 23, 54, 0.72);
+  --card-bg-hover: rgba(14, 31, 71, 0.88);
+  --border-navy: rgba(96, 165, 250, 0.16);
+  --border-glow: rgba(56, 189, 248, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+section[id] {
+  scroll-margin-top: 5.75rem;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 90% 35%, rgba(14, 165, 233, 0.14), transparent 65%),
+    linear-gradient(180deg, #040a1a 0%, #07122b 52%, #050d22 100%);
+  color: #f1f5f9;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle architectural grid */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Floating Glass Pill Navbar */
+.glass-pill-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(7, 17, 42, 0.8);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  box-shadow: 0 14px 36px -10px rgba(2, 6, 23, 0.8);
+}
+
+/* 3D Perspective Surface Card */
+.surface-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-navy);
+  box-shadow:
+    inset 0 1px 0 0 rgba(147, 197, 253, 0.12),
+    0 12px 30px -10px rgba(2, 6, 23, 0.65);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.surface-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.14),
+    transparent 65%
+  );
+}
+
+.surface-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--border-glow);
+  box-shadow:
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.2),
+    0 22px 44px -14px rgba(37, 99, 235, 0.35);
+}
+
+.surface-card:hover::after {
+  opacity: 1;
+}
+
+/* Tech Pills */
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: rgba(30, 58, 138, 0.32);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  color: #dbeafe;
+  transition: all 0.18s ease;
+}
+
+.tech-tag:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+  transform: translateY(-1px);
+}
+
+/* Hero 3D Orbit & Floating Badges */
+.hero-stage {
+  perspective: 1100px;
+}
+
+.orbit-ring {
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.float-badge-1 {
+  animation: float-y 4.2s ease-in-out infinite;
+}
+
+.float-badge-2 {
+  animation: float-y 5s ease-in-out 0.9s infinite;
+}
+
+.float-badge-3 {
+  animation: float-y 4.6s ease-in-out 1.6s infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px) translateZ(24px); }
+  50% { transform: translateY(-7px) translateZ(34px); }
+}
+
+/* Infinite Tech Marquee */
+.marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Animated micro-visuals inside project feature banners */
+@keyframes flow-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.guard-node-1 { animation: flow-pulse 2.4s ease-in-out infinite; }
+.guard-node-2 { animation: flow-pulse 2.4s ease-in-out 0.4s infinite; }
+.guard-node-3 { animation: flow-pulse 2.4s ease-in-out 0.8s infinite; }
+.guard-node-4 { animation: flow-pulse 2.4s ease-in-out 1.2s infinite; }
+
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleY(0.86); }
+  50% { transform: scaleY(1.05); }
+}
+
+.fin-bar {
+  transform-origin: bottom;
+  animation: bar-breathe 3s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.pulse-indicator {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .float-badge-1,
+  .float-badge-2,
+  .float-badge-3,
+  .marquee-track,
+  .guard-node-1,
+  .guard-node-2,
+  .guard-node-3,
+  .guard-node-4,
+  .fin-bar {
+    animation: none !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}

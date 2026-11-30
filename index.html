@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ananya Tabassum | Final-Year CSE Student</title>
+  <meta name="description" content="Portfolio of Ananya Tabassum — Final-year CSE student at Daffodil International University building Java/Spring Boot backends, TypeScript/React web apps, and AI academic projects.">
+  <meta name="author" content="Ananya Tabassum">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body class="text-slate-100 min-h-screen relative selection:bg-sky-500/25 selection:text-sky-200">
+
+  <!-- Interactive 3D Polyhedron & Navy Particle Field -->
+  <canvas id="bg-3d-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 bg-navy-grid pointer-events-none z-0 opacity-60"></div>
+
+  <!-- ================= FLOATING NAVY GLASS NAVBAR ================= -->
+  <header class="fixed top-4 inset-x-0 z-50 flex justify-center px-4">
+    <nav class="glass-pill-nav w-full max-w-4xl px-4 sm:px-5 py-2.5 rounded-full flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-500 via-sky-400 to-cyan-300 p-[1.5px] overflow-hidden">
+          <img src="assets/images/profile-avatar.jpg" alt="Ananya Tabassum" class="w-full h-full rounded-full object-cover object-top">
+        </div>
+        <span class="text-xs sm:text-sm font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors">
+          Ananya Tabassum
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-full hover:text-white hover:bg-blue-500/15 transition-all">Projects</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-full hover:text-white hover:bg-blue-500/15 transition-all">Skills</a>
+        <a href="#research" class="nav-link px-3 py-1.5 rounded-full hover:text-white hover:bg-blue-500/15 transition-all">Thesis</a>
+        <a href="#background" class="nav-link px-3 py-1.5 rounded-full hover:text-white hover:bg-blue-500/15 transition-all">Credentials</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-full hover:text-white hover:bg-blue-500/15 transition-all">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="assets/cv/Ananya_Tabassum_CV.pdf" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/35 hover:border-sky-300/60 transition-all">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>CV</span>
+        </a>
+
+        <a href="https://github.com/ananyatabassum" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-500/15 hover:bg-blue-500/25 text-sky-100 border border-blue-400/30 hover:border-sky-300/50 transition-all">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Toggle navigation"
+                class="md:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-blue-500/15">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute top-16 inset-x-4 bg-[#071433]/95 backdrop-blur-xl border border-blue-400/20 rounded-2xl p-4 space-y-1.5 text-sm shadow-2xl">
+      <a href="#projects" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-blue-500/15 hover:text-sky-300">Projects</a>
+      <a href="#skills" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-blue-500/15 hover:text-sky-300">Skills</a>
+      <a href="#research" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-blue-500/15 hover:text-sky-300">Thesis</a>
+      <a href="#background" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-blue-500/15 hover:text-sky-300">Credentials</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-blue-500/15 hover:text-sky-300">Contact</a>
+      <a href="assets/cv/Ananya_Tabassum_CV.pdf" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sky-300 font-medium hover:bg-blue-500/15">View CV (PDF)</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-28 sm:pt-32 max-w-5xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
+
+    <!-- ================= HERO ================= -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-950/80 border border-sky-400/35 text-sky-200 text-xs font-mono shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator"></span>
+        <span>Final-Year CSE Student · Open to Internships &amp; Entry-Level Roles</span>
+      </div>
+
+      <div class="flex flex-col-reverse md:flex-row md:items-center justify-between gap-10">
+        <div class="space-y-4 max-w-xl">
+          <div class="space-y-1.5">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+              Ananya Tabassum
+            </h1>
+            <p class="text-base sm:text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-300">
+              Final-Year CSE Student · Aspiring Software Engineer
+            </p>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Final-year CSE student at <strong class="text-white">Daffodil International University</strong>. Passionate about full-stack web development, <strong class="text-sky-200">Java / Spring Boot</strong> backends, <strong class="text-sky-200">TypeScript / React</strong> apps, and applied AI academic projects.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-500 via-sky-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-[#040a1a] font-bold text-xs shadow-lg shadow-blue-500/30 transition-all hover:scale-[1.02]">
+              <span>Explore Projects</span>
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="assets/cv/Ananya_Tabassum_CV.pdf" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-100 font-semibold text-xs border border-sky-400/40 hover:border-sky-300/60 transition-all">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-300"></i>
+              <span>View CV</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-950/70 hover:bg-blue-900/70 text-white font-medium text-xs border border-blue-400/30 hover:border-sky-300/50 transition-all">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-300"></i>
+              <span>Contact Me</span>
+            </a>
+            <a href="https://github.com/ananyatabassum" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-blue-950/70 hover:bg-blue-900/70 text-slate-200 font-medium text-xs border border-blue-400/25 hover:border-sky-300/50 transition-all">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Orbital Hero Portrait Stage -->
+        <div class="hero-stage relative flex justify-center md:justify-end shrink-0 py-2">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+            <!-- Rotating dashed orbital halo -->
+            <div class="orbit-ring absolute inset-0 rounded-full border border-dashed border-sky-400/40"></div>
+            <div class="absolute inset-3 rounded-full bg-gradient-to-tr from-blue-600/35 via-sky-400/20 to-cyan-300/30 blur-xl"></div>
+
+            <!-- Round Portrait -->
+            <div data-tilt class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-[2.5px] bg-gradient-to-tr from-blue-500 via-sky-400 to-cyan-300 shadow-2xl shadow-blue-600/40 transition-transform duration-200">
+              <div class="w-full h-full rounded-full overflow-hidden bg-[#06112b]">
+                <img src="assets/images/profile-avatar.jpg" alt="Ananya Tabassum" class="w-full h-full object-cover object-[center_18%]">
+              </div>
+              <div class="absolute bottom-1.5 right-1.5 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#040a1a] shadow-md" title="Available"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Tile Interactive Snapshot Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div data-tilt class="surface-card p-3.5 rounded-xl flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-mono text-sky-300 block">FINAL-YEAR CSE STUDENT</span>
+            <span class="text-xs font-bold text-white block">B.Sc. in CSE (Ongoing)</span>
+            <span class="text-[11px] text-slate-300 block">DIU · Savar, Dhaka</span>
+          </div>
+          <div class="h-8 px-2 rounded-lg bg-white/95 border border-white/25 flex items-center justify-center shrink-0">
+            <img src="assets/images/diu-logo.svg" alt="DIU" class="h-4 object-contain">
+          </div>
+        </div>
+
+        <a data-tilt href="https://www.credly.com/go/r4ZSAXb9" target="_blank" rel="noopener noreferrer"
+           class="surface-card p-3.5 rounded-xl flex items-center justify-between gap-3 group">
+          <div class="min-w-0">
+            <span class="text-[10px] font-mono text-sky-300 block">CERTIFICATION · 20 HRS</span>
+            <span class="text-xs font-bold text-white group-hover:text-sky-300 transition-colors block truncate">AWS Cloud Foundations</span>
+            <span class="text-[11px] text-cyan-300 block">Credly Verified · Apr 2025</span>
+          </div>
+          <img src="assets/images/aws-cloud-foundations-badge.png" alt="AWS Academy Cloud Foundations Badge" class="w-10 h-10 object-contain shrink-0">
+        </a>
+
+        <div data-tilt class="surface-card p-3.5 rounded-xl flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-mono text-sky-300 block">LOCATION &amp; WORK</span>
+            <span class="text-xs font-bold text-white block truncate">Savar, Dhaka, Bangladesh</span>
+            <span class="text-[11px] text-slate-300 block">Remote &amp; On-Site (BD)</span>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-blue-500/20 border border-sky-400/30 flex items-center justify-center shrink-0 text-sky-300">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01. FEATURED PROJECTS ================= -->
+    <section id="projects" class="space-y-5 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">// 01. FEATURED PROJECTS</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Selected Engineering Work</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button class="proj-filter-btn px-3 py-1 rounded-full bg-sky-500/25 text-sky-300 border border-sky-400/50 font-medium" data-filter="all">All (4)</button>
+          <button class="proj-filter-btn px-3 py-1 rounded-full bg-blue-950/60 text-slate-300 border border-blue-400/20 hover:text-white font-medium" data-filter="backend">Backend &amp; AI</button>
+          <button class="proj-filter-btn px-3 py-1 rounded-full bg-blue-950/60 text-slate-300 border border-blue-400/20 hover:text-white font-medium" data-filter="fullstack">Full-Stack</button>
+          <button class="proj-filter-btn px-3 py-1 rounded-full bg-blue-950/60 text-slate-300 border border-blue-400/20 hover:text-white font-medium" data-filter="uiux">UI/UX</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- 1. AgentGate (Uses exact AG emerald badge logo from Agentgate-/login.html) -->
+        <article data-tilt class="project-card surface-card p-5 rounded-2xl flex flex-col justify-between gap-4" data-categories="backend">
+          <div class="space-y-3.5">
+            <!-- Project Feature Banner (GitHub Logo + Animated Guard Pipeline) -->
+            <div class="rounded-xl border border-emerald-400/20 bg-gradient-to-br from-[#061128] via-[#091a38] to-[#06222c] p-4 space-y-3 overflow-hidden relative">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-base shadow-inner">
+                    AG
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white leading-tight">AgentGate</div>
+                    <div class="text-[10px] font-mono text-slate-400">AI Tool Governance Gateway Console</div>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  MCP + REST
+                </span>
+              </div>
+
+              <!-- Animated Guard Pipeline -->
+              <div class="grid grid-cols-4 gap-1.5 text-[9px] font-mono text-center pt-1">
+                <div class="guard-node-1 py-1.5 px-1 rounded-lg bg-slate-900/80 border border-emerald-500/30 text-emerald-300">KillSwitch</div>
+                <div class="guard-node-2 py-1.5 px-1 rounded-lg bg-slate-900/80 border border-sky-500/30 text-sky-300">JSON Schema</div>
+                <div class="guard-node-3 py-1.5 px-1 rounded-lg bg-slate-900/80 border border-amber-500/30 text-amber-300">Policy/HITL</div>
+                <div class="guard-node-4 py-1.5 px-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-300">SHA-256 Log</div>
+              </div>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-white">AgentGate — AI Tool Governance Gateway</h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://agentgate-o6ja.onrender.com/admin" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-[11px] font-semibold border border-sky-400/35 transition-colors">
+                  Live
+                </a>
+                <a href="https://github.com/ananyatabassum/Agentgate-" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 text-slate-200 text-[11px] font-medium border border-blue-400/25 transition-colors">
+                  Code
+                </a>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">•</span><span>Unified MCP Gateway (<code class="text-sky-200 font-mono text-[11px]">/mcp/message</code>, SSE) &amp; zero-code OpenAPI 3.x import.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">•</span><span>OAuth2 delegation, default-deny policy playground &amp; human approval state machine.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">•</span><span>Tamper-evident SHA-256 audit chain, 6 ADRs (<code class="text-sky-200 font-mono text-[11px]">ADR-001–006</code>) &amp; CI tests.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-blue-400/15">
+            <span class="tech-tag font-mono">Java 21</span>
+            <span class="tech-tag font-mono">Spring Boot 3.4</span>
+            <span class="tech-tag font-mono">Spring AI MCP</span>
+            <span class="tech-tag font-mono">OAuth2</span>
+            <span class="tech-tag font-mono">Resilience4j</span>
+          </div>
+        </article>
+
+        <!-- 2. FinTrack (Uses exact #6366F1 Wallet logo from FinTrack/AppLayout.tsx) -->
+        <article data-tilt class="project-card surface-card p-5 rounded-2xl flex flex-col justify-between gap-4" data-categories="backend fullstack">
+          <div class="space-y-3.5">
+            <!-- Project Feature Banner (GitHub Logo + Animated Fintech Bars) -->
+            <div class="rounded-xl border border-indigo-400/25 bg-gradient-to-br from-[#081230] via-[#0d1942] to-[#111c4d] p-4 space-y-3 overflow-hidden relative">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6366F1] text-white shadow-md shadow-indigo-500/35">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white leading-tight">FinTrack</div>
+                    <div class="text-[10px] font-mono text-slate-300">Personal &amp; Shared Expense Tracker</div>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-indigo-500/20 text-indigo-200 border border-indigo-400/35">
+                  1-Click Demo
+                </span>
+              </div>
+
+              <!-- Animated Mini Cash-Flow Chart Strip -->
+              <div class="flex items-end justify-between gap-3 pt-1">
+                <div class="flex items-end gap-1.5 h-8">
+                  <div class="fin-bar w-2.5 h-4 rounded-t bg-indigo-400/70" style="animation-delay:0s"></div>
+                  <div class="fin-bar w-2.5 h-7 rounded-t bg-sky-400/80" style="animation-delay:0.2s"></div>
+                  <div class="fin-bar w-2.5 h-5 rounded-t bg-indigo-400/70" style="animation-delay:0.4s"></div>
+                  <div class="fin-bar w-2.5 h-8 rounded-t bg-cyan-400/85" style="animation-delay:0.6s"></div>
+                  <div class="fin-bar w-2.5 h-6 rounded-t bg-indigo-400/70" style="animation-delay:0.8s"></div>
+                  <div class="fin-bar w-2.5 h-7 rounded-t bg-sky-400/85" style="animation-delay:1s"></div>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="text-[10px] text-slate-400 block">Bento Analytics</span>
+                  <span class="text-[11px] text-emerald-300 font-semibold">Spring Boot + React</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-white">FinTrack — Expense &amp; Budget Platform</h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://fintrack-expense-tracker-three.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-[11px] font-semibold border border-sky-400/35 transition-colors">
+                  Live Demo
+                </a>
+                <a href="https://github.com/ananyatabassum/FinTrack" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 text-slate-200 text-[11px] font-medium border border-blue-400/25 transition-colors">
+                  Code
+                </a>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span>JWT auth &amp; instant demo login pre-seeded with 10 categories and 35 transactions.</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span>Recharts analytics, shared (<code class="text-sky-200 font-mono text-[11px]">splitWith</code>) tracking, budget alerts &amp; CSV export.</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span>Deployed via Vercel Services (Docker backend + Vite frontend) with CI tests.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-blue-400/15">
+            <span class="tech-tag font-mono">Java 21</span>
+            <span class="tech-tag font-mono">Spring Boot</span>
+            <span class="tech-tag font-mono">React 18</span>
+            <span class="tech-tag font-mono">TypeScript</span>
+            <span class="tech-tag font-mono">Recharts</span>
+          </div>
+        </article>
+
+        <!-- 3. CareerLens AI (Uses exact indigo-600 Sparkles logo from CareerLens-AI/Navbar.tsx) -->
+        <article data-tilt class="project-card surface-card p-5 rounded-2xl flex flex-col justify-between gap-4" data-categories="backend fullstack">
+          <div class="space-y-3.5">
+            <!-- Project Feature Banner (GitHub Logo + Match Gauge) -->
+            <div class="rounded-xl border border-blue-400/25 bg-gradient-to-br from-[#091436] via-[#101e52] to-[#172554] p-4 space-y-3 overflow-hidden relative">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/35">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-sm font-bold text-white">CareerLens AI</span>
+                      <span class="rounded-full bg-indigo-500/25 border border-indigo-300/30 px-1.5 py-0.5 text-[9px] font-semibold text-indigo-200">ATS &amp; Gap Studio</span>
+                    </div>
+                    <div class="text-[10px] font-mono text-slate-300">Resume &amp; Job-Description Matcher</div>
+                  </div>
+                </div>
+                <!-- Mini Score Gauge -->
+                <div class="w-10 h-10 rounded-full border-2 border-sky-400/70 bg-blue-950/90 flex items-center justify-center text-[10px] font-mono font-bold text-sky-300 shadow">
+                  92%
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-[9px] font-mono pt-1">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Matched Skills</span>
+                <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/25">XYZ Bullet Diff</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">Mock Interview</span>
+              </div>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-white">CareerLens AI — Resume &amp; JD Matcher</h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://career-lens-ai-plum.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-[11px] font-semibold border border-sky-400/35 transition-colors">
+                  Live
+                </a>
+                <a href="https://github.com/ananyatabassum/CareerLens-AI" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 text-slate-200 text-[11px] font-medium border border-blue-400/25 transition-colors">
+                  Code
+                </a>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-indigo-300">•</span><span>PDF resume extraction (<code class="text-sky-200 font-mono text-[11px]">pdf-parse</code>) with sub-score gauges using Gemini Structured Outputs.</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-300">•</span><span>Keyword gap matrix + side-by-side XYZ-formula bullet rewriter with inline editing.</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-300">•</span><span>Gap-targeted mock interview prep, scan history &amp; Markdown/print-PDF export.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-blue-400/15">
+            <span class="tech-tag font-mono">Next.js 15</span>
+            <span class="tech-tag font-mono">React 19</span>
+            <span class="tech-tag font-mono">TypeScript</span>
+            <span class="tech-tag font-mono">Tailwind v4</span>
+            <span class="tech-tag font-mono">@google/genai</span>
+          </div>
+        </article>
+
+        <!-- 4. PORTIQ (Uses user's newly uploaded 3D isometric container yard screenshot) -->
+        <article data-tilt class="project-card surface-card p-5 rounded-2xl flex flex-col justify-between gap-4 group" data-categories="fullstack uiux">
+          <div class="space-y-3.5">
+            <!-- Uploaded 3D Container Yard Screenshot -->
+            <div class="rounded-xl overflow-hidden border border-sky-400/25 bg-[#040a1a] aspect-[16/8.6] relative">
+              <img src="assets/images/portiq-featured.jpg" alt="PORTIQ 3D Container Yard Digital Twin"
+                   class="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500">
+              <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-[#040a1a]/85 backdrop-blur-md border border-sky-400/30 text-[10px] font-mono text-sky-200 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator"></span>
+                <span>3D Yard Twin · CSE441</span>
+              </div>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-white">PORTIQ — Smart Port Yard Optimizer</h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://swore-repay-56922163.figma.site/" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-[11px] font-semibold border border-sky-400/35 transition-colors">
+                  Prototype
+                </a>
+                <a href="https://drive.google.com/file/d/1ZZAJ3yORdE5Srjf6O5Pe7vmHdNosceEN/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 text-slate-200 text-[11px] font-medium border border-blue-400/25 transition-colors">
+                  Video
+                </a>
+                <a href="https://github.com/ananyatabassum/PORTIQ" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 text-slate-200 text-[11px] font-medium border border-blue-400/25 transition-colors">
+                  Code
+                </a>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-cyan-400">•</span><span>Interactive 3D/isometric yard twin for container locate, blockage detection &amp; crane routing.</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">•</span><span>Retrieval optimization plan comparison (<code class="text-sky-200 font-mono text-[11px]">8m 42s → 6m 24s</code>) &amp; instant Demo Mode.</span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-blue-400/15">
+            <span class="tech-tag font-mono">React 19</span>
+            <span class="tech-tag font-mono">TypeScript</span>
+            <span class="tech-tag font-mono">Vite</span>
+            <span class="tech-tag font-mono">Tailwind v4</span>
+            <span class="tech-tag font-mono">Figma</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= 02. TECHNICAL STACK ================= -->
+    <section id="skills" class="space-y-4 reveal">
+      <div>
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">// 02. TECHNICAL STACK</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Core Technologies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div data-tilt class="surface-card p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-white">
+            <i data-lucide="server" class="w-4 h-4 text-sky-400"></i>
+            <span>Backend &amp; Security</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tech-tag">Java 21</span>
+            <span class="tech-tag">Spring Boot 3</span>
+            <span class="tech-tag">Spring Security</span>
+            <span class="tech-tag">OAuth2 / JWT</span>
+            <span class="tech-tag">Spring Data JPA</span>
+            <span class="tech-tag">PostgreSQL / H2</span>
+            <span class="tech-tag">Resilience4j</span>
+          </div>
+        </div>
+
+        <div data-tilt class="surface-card p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-white">
+            <i data-lucide="layout" class="w-4 h-4 text-cyan-400"></i>
+            <span>Frontend &amp; UI/UX</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">React 18 / 19</span>
+            <span class="tech-tag">Next.js 15</span>
+            <span class="tech-tag">Tailwind CSS</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Recharts</span>
+            <span class="tech-tag">Figma</span>
+          </div>
+        </div>
+
+        <div data-tilt class="surface-card p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-white">
+            <i data-lucide="cpu" class="w-4 h-4 text-indigo-300"></i>
+            <span>AI &amp; Deep Learning</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tech-tag">Spring AI MCP</span>
+            <span class="tech-tag">Gemini API</span>
+            <span class="tech-tag">PyTorch</span>
+            <span class="tech-tag">Transfer Learning</span>
+            <span class="tech-tag">CNNs</span>
+            <span class="tech-tag">Grad-CAM</span>
+          </div>
+        </div>
+
+        <div data-tilt class="surface-card p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-white">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            <span>Cloud, Quality &amp; DevOps</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tech-tag">AWS Foundations</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">GitHub Actions</span>
+            <span class="tech-tag">JUnit / Maven</span>
+            <span class="tech-tag">Vercel / Render</span>
+            <span class="tech-tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. B.SC. THESIS RESEARCH ================= -->
+    <section id="research" class="space-y-4 reveal">
+      <div>
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">// 03. THESIS RESEARCH</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Ongoing B.Sc. Thesis Research</h2>
+      </div>
+
+      <div data-tilt class="surface-card p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-500/20 text-sky-200 border border-sky-400/30">
+            B.Sc. Thesis · In Progress
+          </span>
+          <span class="text-xs font-mono text-slate-300">Explainable Medical AI</span>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+          Transfer Learning-Based Deep Convolutional Neural Network for Early Liver Disease Detection Using Ultrasound Images with Grad-CAM Interpretation
+        </h3>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Investigating deep transfer learning models for non-invasive early liver pathology detection from ultrasound imagery, integrating <strong class="text-white">Grad-CAM</strong> visual heatmaps for diagnostic transparency.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 text-slate-300">
+            <span class="text-sky-300 font-semibold block mb-1">Noise-Resilient Learning</span>
+            Transfer learning optimization addressing ultrasound speckle noise and acoustic attenuation.
+          </div>
+          <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 text-slate-300">
+            <span class="text-cyan-300 font-semibold block mb-1">Visual Explainability</span>
+            Grad-CAM heatmaps pinpointing localized hepatic tissue irregularities.
+          </div>
+          <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 text-slate-300">
+            <span class="text-indigo-300 font-semibold block mb-1">Low-Resource Ready</span>
+            Non-invasive early screening designed for low-resource clinical environments.
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <span class="tech-tag font-mono">PyTorch</span>
+          <span class="tech-tag font-mono">Transfer Learning</span>
+          <span class="tech-tag font-mono">CNNs</span>
+          <span class="tech-tag font-mono">Grad-CAM</span>
+          <span class="tech-tag font-mono">Ultrasound Imaging</span>
+          <span class="tech-tag font-mono">Medical Diagnostics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. CREDENTIALS, EXPERIENCE & EDUCATION ================= -->
+    <section id="background" class="space-y-4 reveal">
+      <div>
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">// 04. CREDENTIALS &amp; BACKGROUND</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Certification, Experience &amp; Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 space-y-3.5">
+          <div data-tilt class="surface-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-sky-300 uppercase">AWS Academy Certificate · Apr 26, 2025</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">AWS Academy Cloud Foundations — Verified Badge</h3>
+              <p class="text-xs text-slate-300">20-hour core cloud architecture, security &amp; services curriculum.</p>
+              <a href="https://www.credly.com/go/r4ZSAXb9" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-200 pt-1">
+                <span>Verify Credly Digital Badge</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <img src="assets/images/aws-cloud-foundations-badge.png" alt="AWS Academy Cloud Foundations Badge" class="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0">
+          </div>
+
+          <div data-tilt class="surface-card p-4 sm:p-5 rounded-2xl space-y-3">
+            <span class="text-[10px] font-mono text-sky-300 uppercase block">Experience &amp; Problem Solving</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 space-y-1">
+                <span class="font-bold text-white block">Teaching</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">Explaining technical concepts clearly and mentoring learners.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 space-y-1">
+                <span class="font-bold text-white block">Small Business</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">Managing operations, customer service &amp; end-to-end ownership.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-950/50 border border-blue-400/15 space-y-1">
+                <span class="font-bold text-white block">Competitive Coding</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">Contest participation sharpening algorithms &amp; problem solving.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <div data-tilt class="surface-card p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-mono text-sky-300 block">FINAL-YEAR CSE STUDENT · ONGOING</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">B.Sc. in Computer Science &amp; Engineering (Ongoing)</h3>
+              <p class="text-xs text-sky-300">Daffodil International University</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Savar, Dhaka, Bangladesh</p>
+            </div>
+            <div class="h-10 px-2 rounded-lg bg-white/95 border border-white/25 flex items-center justify-center shrink-0">
+              <img src="assets/images/diu-logo.svg" alt="DIU Logo" class="h-6 object-contain">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div data-tilt class="surface-card p-3.5 rounded-2xl space-y-1.5">
+              <span class="text-[10px] font-mono text-cyan-300 block">H.S.C. · 2021</span>
+              <h4 class="text-xs font-bold text-white">Naogaon Govt. College</h4>
+              <p class="text-[11px] text-slate-300">Science Group</p>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-sky-200 border border-sky-400/25">GPA 5.00 / 5.00</span>
+            </div>
+
+            <div data-tilt class="surface-card p-3.5 rounded-2xl space-y-1.5">
+              <span class="text-[10px] font-mono text-cyan-300 block">S.S.C. · 2019</span>
+              <h4 class="text-xs font-bold text-white">Badalgachhi Labonya Prova Pilot &amp; Community Girls High School</h4>
+              <p class="text-[11px] text-slate-300">Science Group</p>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-sky-200 border border-sky-400/25">GPA 5.00 / 5.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. CONTACT ================= -->
+    <section id="contact" class="space-y-4 reveal">
+      <div>
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest">// 05. CONTACT</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Let's Connect</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-5 surface-card p-5 rounded-2xl space-y-3">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Final-year CSE student open to <strong class="text-white">Software Engineering Internships</strong> and entry-level roles (Remote or On-site in Bangladesh).
+          </p>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-blue-950/60 border border-blue-400/15 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                <a href="mailto:ananyatabassum50@gmail.com" class="text-slate-200 hover:text-white font-mono text-[11px] truncate">
+                  ananyatabassum50@gmail.com
+                </a>
+              </div>
+              <button data-copy="ananyatabassum50@gmail.com" class="p-1 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-blue-500/20 shrink-0" title="Copy email">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-blue-950/60 border border-blue-400/15 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                <a href="mailto:tabassum23105101488@diu.edu.bd" class="text-slate-200 hover:text-white font-mono text-[11px] truncate">
+                  tabassum23105101488@diu.edu.bd
+                </a>
+              </div>
+              <button data-copy="tabassum23105101488@diu.edu.bd" class="p-1 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-blue-500/20 shrink-0" title="Copy DIU email">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-blue-950/60 border border-blue-400/15 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg class="w-3.5 h-3.5 text-sky-400 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <a href="https://www.linkedin.com/in/ananya-tabassum-738486362/" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-mono text-[11px] truncate">
+                  linkedin.com/in/ananya-tabassum-738486362
+                </a>
+              </div>
+              <button data-copy="https://www.linkedin.com/in/ananya-tabassum-738486362/" class="p-1 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-blue-500/20 shrink-0" title="Copy LinkedIn URL">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="assets/cv/Ananya_Tabassum_CV.pdf" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 font-semibold text-[11px] transition-colors">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>View CV</span>
+              </a>
+              <a href="assets/cv/Ananya_Tabassum_CV.pdf" download="assets/cv/Ananya_Tabassum_CV.pdf"
+                 class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900/80 border border-blue-400/25 text-slate-200 font-semibold text-[11px] transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-sky-300"></i>
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 surface-card p-5 rounded-2xl space-y-3.5">
+          <h3 class="text-sm font-bold text-white">Send an Email</h3>
+          <form id="contact-form" novalidate class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="contact-name" class="block text-[10px] font-mono text-slate-300 mb-1">NAME</label>
+                <input type="text" id="contact-name" placeholder="Your name"
+                       class="w-full px-3 py-2 rounded-xl bg-blue-950/60 border border-blue-400/20 text-white text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none">
+              </div>
+              <div>
+                <label for="contact-email" class="block text-[10px] font-mono text-slate-300 mb-1">EMAIL</label>
+                <input type="email" id="contact-email" placeholder="you@company.com"
+                       class="w-full px-3 py-2 rounded-xl bg-blue-950/60 border border-blue-400/20 text-white text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label for="contact-message" class="block text-[10px] font-mono text-slate-300 mb-1">MESSAGE</label>
+              <textarea id="contact-message" rows="3" placeholder="Hi Ananya, we'd love to chat about an internship or entry-level role..."
+                        class="w-full px-3 py-2 rounded-xl bg-blue-950/60 border border-blue-400/20 text-white text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none"></textarea>
+            </div>
+            <button type="submit"
+                    class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-blue-500 via-sky-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-[#040a1a] font-bold text-xs shadow-md shadow-blue-500/25 transition-all">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Compose Email</span>
+            </button>
+            <div id="form-feedback" class="hidden"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-blue-400/15 py-8 mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <img src="assets/images/profile-avatar.jpg" alt="Ananya Tabassum" class="w-5 h-5 rounded-full object-cover object-top border border-sky-400/50">
+        <span class="text-slate-200 font-medium">Ananya Tabassum</span>
+        <span>·</span>
+        <span>Savar, Dhaka, Bangladesh</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="assets/cv/Ananya_Tabassum_CV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">CV (PDF)</a>
+        <a href="https://github.com/ananyatabassum" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/ananya-tabassum-738486362/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="https://www.credly.com/go/r4ZSAXb9" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Credly</a>
+        <a href="mailto:ananyatabassum50@gmail.com" class="hover:text-white transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-to-top" aria-label="Scroll to top"
+          class="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-[#091a42]/90 text-sky-300 border border-sky-400/30 shadow-xl opacity-0 pointer-events-none transition-all hover:scale-110 hover:border-sky-300">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <script src="src/js/app.js"></script>
+</body>
+</html>
